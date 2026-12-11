@@ -67,17 +67,13 @@
     </div>
     </div>
     <script>
-      /* Header fit: if the top bar's contents don't fit on one line (longer
-         translations, browser zoom), step down to a tighter layout, then to
-         the menu-button layout. Re-checks on resize, language change and
-         once web fonts finish loading. */
+
       (function () {
         var header = document.querySelector('.site-header');
         var nav = header && header.querySelector('.navbar');
         if (!nav) return;
         var pending = false;
         function overflowing() { return nav.scrollWidth > nav.clientWidth + 1; }
-        // Each step saves a little more room; the menu button is the last resort.
         var steps = [[], ['nav-tight'], ['nav-tight', 'nav-tighter'], ['nav-compact']];
         var all = ['nav-tight', 'nav-tighter', 'nav-compact'];
         function fit() {
