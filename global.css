@@ -523,6 +523,7 @@ iframe:focus-visible {
   border-right: 1px solid var(--sage);
   border-bottom: 1px solid var(--sage);
   margin: 0 -1px -1px 0;
+}
 
 .service-icon {
   width: 46px; height: 46px;
@@ -836,6 +837,7 @@ iframe:focus-visible {
 .site-header.nav-tighter .navbar > .phone-group .phone-btn-text { width: 44px; padding: 0; }
 .site-header.nav-tighter .navbar > .phone-group .phone-btn-text span {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
 
 .site-header.nav-wrap .nav-links { align-items: center; }
 .site-header.nav-wrap .nav-links a {
