@@ -1,3 +1,17 @@
+/* ==========================================================================
+   Wang Family Medicine — global.css
+   Shared by index.html, apply.html and privacy.html.
+
+   Palette is built around the green of the WFM logo.
+   Body type: Atkinson Hyperlegible (designed for low-vision readers).
+   Headings: Source Serif 4.
+
+   Behaviour hooks used by main.js are kept intact:
+   .carousel / .carousel-btn (3D ring), .dragging, .inviting, .info-*,
+   .status-badge.open|closed|holiday, .nav-toggle.open, .nav-links.open,
+   .hours-list li.today, .announcement-track (scrolling ticker).
+   ========================================================================== */
+
 :root {
   --pine: #1f4d3a;        /* primary: header text, headings, buttons */
   --pine-deep: #163829;   /* hover, footer */
@@ -123,6 +137,7 @@ iframe:focus-visible {
   gap: .75rem 1.5rem;
 }
 
+/* Brand — works with the new single link and the older two-link markup */
 .nav-logo { display: flex; align-items: center; gap: .65rem; flex: none; }
 .nav-logo a {
   display: flex; align-items: center; gap: .65rem;
@@ -743,6 +758,7 @@ iframe:focus-visible {
   .navbar .hours-label { display: none; }
 }
 
+
 /* Tablet & phone: collapse the menu into a dropdown */
 @media (max-width: 1180px) {
   .navbar {
@@ -789,9 +805,30 @@ iframe:focus-visible {
   .hours-card { position: static; }
 }
 
-.site-header.nav-tight .navbar { gap: .75rem 1rem; }
+/* Header fit by content, not just by screen width.
+   A small script in each page measures the header. If the labels don't fit
+   (longer Spanish text, browser zoom, large system fonts), it adds:
+     .nav-tight   → hide the "Current Hours" label and tighten link spacing
+     .nav-compact → switch to the menu-button layout used on tablets */
+.site-header.nav-tight .navbar { gap: .75rem .85rem; padding-left: 1.25rem; padding-right: 1.25rem; }
 .site-header.nav-tight .hours-label { display: none; }
-.site-header.nav-tight .nav-links a { padding-left: .6rem; padding-right: .6rem; }
+.site-header.nav-tight .nav-links { gap: 0; }
+.site-header.nav-tight .nav-links a { padding-left: .55rem; padding-right: .55rem; }
+.site-header.nav-tight .navbar > .phone-group .phone-btn { padding-left: .8rem; padding-right: .8rem; }
+
+/* Second step: the Text button becomes a round icon button
+   (the number stays in the link for screen readers) */
+.site-header.nav-tighter .nav-logo a { font-size: 1rem; }
+.site-header.nav-tighter .navbar { column-gap: .6rem; }
+.site-header.nav-tighter .nav-links a { font-size: .95rem; padding-left: .5rem; padding-right: .5rem; }
+.site-header.nav-tighter .navbar > .phone-group .phone-btn-text { width: 44px; padding: 0; }
+.site-header.nav-tighter .navbar > .phone-group .phone-btn-text span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Spanish: no "Horario actual:" label anywhere in the top bar */
+html:lang(es) .site-header .navbar .hours-label,
+html:has(#lang-select option[value="es"]:checked) .site-header .navbar .hours-label { display: none; }
 
 .site-header.nav-compact .navbar {
   display: grid;
@@ -838,6 +875,8 @@ iframe:focus-visible {
   .apply-inner { grid-template-columns: 1fr; }
 }
 
+/* Phones: header call/text buttons become round icon buttons
+   (the number stays in the link for screen readers) */
 @media (max-width: 600px) {
   html { scroll-padding-top: 150px; }
   body { font-size: 1rem; }
