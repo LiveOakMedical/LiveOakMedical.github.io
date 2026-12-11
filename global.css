@@ -123,7 +123,6 @@ iframe:focus-visible {
   gap: .75rem 1.5rem;
 }
 
-/* Brand — works with the new single link and the older two-link markup */
 .nav-logo { display: flex; align-items: center; gap: .65rem; flex: none; }
 .nav-logo a {
   display: flex; align-items: center; gap: .65rem;
@@ -167,10 +166,8 @@ iframe:focus-visible {
   white-space: nowrap;
 }
 .nav-links a:hover { background: var(--mist); color: var(--pine); }
-/* Current page (set on apply.html / privacy.html) */
 .nav-links li.active a { background: var(--leaf-wash); color: var(--pine); }
 
-/* Open / closed badge */
 .hours-status { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; }
 .hours-label { font-size: .8rem; color: var(--ink-soft); white-space: nowrap; line-height: 1; }
 .status-badge {
@@ -297,12 +294,12 @@ iframe:focus-visible {
 
 .providers {
   --pgap: clamp(.75rem, 2.5vw, 1.5rem);
-  --pad: 24px;                /* room for focus rings and shadows inside the clip */
+  --pad: 24px; 
   position: relative;
   max-width: calc(920px + 2 * var(--pad));
   margin: 0 auto;
   padding: var(--pad);
-  overflow: hidden;           /* the description slides in from beyond this edge */
+  overflow: hidden;
 }
 
 .provider-menu {
@@ -338,7 +335,6 @@ iframe:focus-visible {
 .provider-btn:hover .provider-photo { transform: scale(1.03); }
 .provider-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
 
-/* Name sits on the photo, on a dark fade so it stays readable on any image */
 .provider-name {
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -351,7 +347,6 @@ iframe:focus-visible {
   line-height: 1.2;
 }
 .provider-name::after {
-  /* small "more" chevron that turns into a close mark when open */
   content: "";
   position: absolute;
   right: 1.25rem; bottom: 1.35rem;
@@ -369,7 +364,6 @@ iframe:focus-visible {
   pointer-events: none;
 }
 
-/* Description panel: covers the other doctor's half */
 .provider-detail {
   position: absolute;
   top: var(--pad);
@@ -431,7 +425,6 @@ iframe:focus-visible {
 }
 .info-back:hover { background: var(--pine-deep); }
 
-/* Phones: the description takes the whole area and shows a small photo */
 @media (max-width: 640px) {
   .provider-name { padding: 2.25rem .85rem .8rem; }
   .provider-name::after { right: .85rem; bottom: 1rem; width: .5rem; height: .5rem; }
@@ -483,7 +476,6 @@ iframe:focus-visible {
 .newpatient-card h3 { font-size: 1.6rem; margin-bottom: .4rem; }
 .newpatient-lead { color: var(--ink-soft); margin-bottom: 1rem; }
 
-/* These steps happen in order, so they're numbered */
 .newpatient-list { counter-reset: step; margin-bottom: 1.5rem; }
 .newpatient-list li {
   counter-increment: step;
@@ -530,8 +522,8 @@ iframe:focus-visible {
   padding: 1.5rem 1.5rem 1.35rem;
   border-right: 1px solid var(--sage);
   border-bottom: 1px solid var(--sage);
-  margin: 0 -1px -1px 0;        /* hides the outer edge borders */
-}
+  margin: 0 -1px -1px 0;
+
 .service-icon {
   width: 46px; height: 46px;
   display: grid; place-items: center;
@@ -590,7 +582,7 @@ iframe:focus-visible {
   text-align: center;
 }
 .insurance-logo { display: flex; align-items: center; justify-content: center; width: 100%; height: 42px; }
-.insurance-logo:empty { display: none; }   /* logo file missing → name only */
+.insurance-logo:empty { display: none; }
 .insurance-logo img { max-height: 38px; max-width: 85%; object-fit: contain; }
 .insurance-name { font-weight: 700; font-size: .95rem; line-height: 1.3; color: var(--pine); }
 .insurance-foot { max-width: 62ch; margin-top: 1.25rem; font-size: .95rem; color: var(--ink-soft); }
@@ -598,20 +590,19 @@ iframe:focus-visible {
 /* ==========================================================================
    Visit
    ========================================================================== */
-/* The map fills the right half of the section, edge to edge, with no frame */
 #visit { background: var(--paper); padding: 0; }
 #visit .visit-grid {
   max-width: none;
   margin: 0;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
   gap: 0;
   align-items: stretch;
 }
 #visit .visit-info {
   align-content: center;
-  /* left edge lines up with the rest of the page's content */
   padding: clamp(3.5rem, 8vw, 5.5rem) clamp(1.5rem, 4vw, 3.5rem)
-           clamp(3.5rem, 8vw, 5.5rem) max(var(--gutter), calc(50vw - var(--wrap) / 2));
+           clamp(3.5rem, 8vw, 5.5rem)
+           max(var(--gutter), min(calc(50vw - var(--wrap) / 2), calc(35vw - 22rem)));
 }
 .visit-info.grid-container {
   grid-template-columns: 2.75rem 1fr;
@@ -831,28 +822,21 @@ iframe:focus-visible {
   .hours-card { position: static; }
 }
 
-/* Header fit by content, not just by screen width.
-   A small script in each page measures the header. If the labels don't fit
-   (longer Spanish text, browser zoom, large system fonts), it adds:
-     .nav-tight   → hide the "Current Hours" label and tighten link spacing
-     .nav-compact → switch to the menu-button layout used on tablets */
+
 .site-header.nav-tight .navbar { gap: .75rem .85rem; padding-left: 1.25rem; padding-right: 1.25rem; }
 .site-header.nav-tight .hours-label { display: none; }
 .site-header.nav-tight .nav-links { gap: 0; }
 .site-header.nav-tight .nav-links a { padding-left: .55rem; padding-right: .55rem; }
 .site-header.nav-tight .navbar > .phone-group .phone-btn { padding-left: .8rem; padding-right: .8rem; }
 
-/* Second step: the Text button becomes a round icon button
-   (the number stays in the link for screen readers) */
+
 .site-header.nav-tighter .nav-logo a { font-size: 1rem; }
 .site-header.nav-tighter .navbar { column-gap: .6rem; }
 .site-header.nav-tighter .nav-links a { font-size: .95rem; padding-left: .5rem; padding-right: .5rem; }
 .site-header.nav-tighter .navbar > .phone-group .phone-btn-text { width: 44px; padding: 0; }
 .site-header.nav-tighter .navbar > .phone-group .phone-btn-text span {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
 
-/* Third step: long menu labels (e.g. "Oportunidades profesionales") wrap onto two lines */
 .site-header.nav-wrap .nav-links { align-items: center; }
 .site-header.nav-wrap .nav-links a {
   white-space: normal;
@@ -864,7 +848,6 @@ iframe:focus-visible {
   border-radius: var(--radius-md);
 }
 
-/* Spanish: no "Horario actual:" label anywhere in the top bar */
 html:lang(es) .site-header .navbar .hours-label,
 html:has(#lang-select option[value="es"]:checked) .site-header .navbar .hours-label { display: none; }
 
@@ -903,7 +886,6 @@ html:has(#lang-select option[value="es"]:checked) .site-header .navbar .hours-la
 .site-header.nav-compact .nav-links li:not(:last-child) { border-bottom: 1px solid var(--mist); }
 .site-header.nav-compact .nav-links a { width: 100%; padding: 1rem var(--gutter); border-radius: 0; }
 
-/* Very narrow phones: the badge ("Open now" / "Abierto ahora") speaks for itself */
 @media (max-width: 420px) {
   .navbar .hours-label,
   .site-header.nav-compact .hours-label { display: none; }
@@ -918,8 +900,7 @@ html:has(#lang-select option[value="es"]:checked) .site-header .navbar .hours-la
   .apply-inner { grid-template-columns: 1fr; }
 }
 
-/* Phones: header call/text buttons become round icon buttons
-   (the number stays in the link for screen readers) */
+
 @media (max-width: 600px) {
   html { scroll-padding-top: 150px; }
   body { font-size: 1rem; }
