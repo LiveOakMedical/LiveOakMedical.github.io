@@ -1,3 +1,17 @@
+/* ==========================================================================
+   Wang Family Medicine — global.css
+   Shared by index.html, apply.html and privacy.html.
+
+   Palette is built around the green of the WFM logo.
+   Body type: Atkinson Hyperlegible (designed for low-vision readers).
+   Headings: Source Serif 4.
+
+   Behaviour hooks used by main.js are kept intact:
+   .providers.is-open + [data-side], .provider-btn.is-selected|is-hidden,
+   .status-badge.open|closed|holiday, .nav-toggle.open, .nav-links.open,
+   .hours-list li.today, .announcement-track (scrolling ticker).
+   ========================================================================== */
+
 :root {
   --pine: #1f4d3a;        /* primary: header text, headings, buttons */
   --pine-deep: #163829;   /* hover, footer */
@@ -123,6 +137,7 @@ iframe:focus-visible {
   gap: .75rem 1.5rem;
 }
 
+/* Brand — works with the new single link and the older two-link markup */
 .nav-logo { display: flex; align-items: center; gap: .65rem; flex: none; }
 .nav-logo a {
   display: flex; align-items: center; gap: .65rem;
@@ -166,6 +181,7 @@ iframe:focus-visible {
   white-space: nowrap;
 }
 .nav-links a:hover { background: var(--mist); color: var(--pine); }
+/* Current page (set on apply.html / privacy.html) */
 .nav-links li.active a { background: var(--leaf-wash); color: var(--pine); }
 
 /* Open / closed badge */
@@ -271,9 +287,11 @@ iframe:focus-visible {
 
 /* ==========================================================================
    Home — providers
+   Two photo buttons side by side. Choosing one slides its description in
+   over the other doctor's half (main.js adds .is-open and data-side).
    ========================================================================== */
 #home {
-  /* Your background photo stays, softened so the cards read clearly over it */
+  /* Your background photo stays, softened so the photos and text read clearly */
   background:
     linear-gradient(180deg, rgba(242,246,243,.92) 0%, rgba(242,246,243,.80) 100%),
     url('WFM_back.jpg') center / cover no-repeat,
@@ -282,141 +300,185 @@ iframe:focus-visible {
 }
 
 .home-heading {
-  max-width: var(--wrap);
+  max-width: 920px;
   margin: 0 auto 1.5rem;
-  font-family: var(--font-head);
+}
+.providers-title {
   font-size: clamp(2.2rem, 5vw, 3.25rem);
-  font-weight: 600;
   line-height: 1.1;
-  color: var(--pine);
+  margin-bottom: .35rem;
 }
+.providers-hint {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  transition: opacity .3s ease;
+}
+.providers-hint.is-hidden { opacity: 0; }
 
-#home > .grid-container {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-}
-
-.carousel-stage {
-  perspective: 900px;
-  width: 280px;
-  height: 320px;
-  margin: 0 auto;
-}
-.carousel {
+.providers {
+  --pgap: clamp(.75rem, 2.5vw, 1.5rem);
+  --pad: 24px;                /* room for focus rings and shadows inside the clip */
   position: relative;
+  max-width: calc(920px + 2 * var(--pad));
+  margin: 0 auto;
+  padding: var(--pad);
+  overflow: hidden;           /* the description slides in from beyond this edge */
+}
+
+.provider-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pgap);
+}
+
+/* Photo buttons */
+.provider-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--sage);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: opacity .35s ease, transform .35s ease, box-shadow .2s ease;
+}
+.provider-photo {
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
-  cursor: grab;
-}
-.carousel.dragging { cursor: grabbing; }
-
-.carousel-btn {
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 220px; height: 280px;
-  margin-left: -110px; margin-top: -140px;
-  display: flex; align-items: center; justify-content: center;
-  padding: 1.25rem 1rem;
-  border-radius: var(--radius-lg);
-  background: var(--paper);
-  color: var(--pine);
-  box-shadow: 0 2px 4px rgba(22,56,41,.08), 0 14px 32px rgba(22,56,41,.16);
-  cursor: pointer;
-  user-select: none;
-}
-.carousel-btn.ryan { border-top: 6px solid var(--pine); }
-.carousel-btn.ida  { border-top: 6px solid var(--leaf); }
-.carousel-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
-
-.doctor-photo {
-  width: 150px; height: 150px;
-  border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
-  border: 4px solid var(--leaf-wash);
-  background: var(--sage);
+  transition: transform .5s ease;
 }
-.doctor-name {
+.provider-btn:hover .provider-photo { transform: scale(1.03); }
+.provider-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+/* Name sits on the photo, on a dark fade so it stays readable on any image */
+.provider-name {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 3rem 1.25rem 1.1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(22,56,41,.88) 70%);
+  color: #fff;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 1.2rem;
-  text-align: center;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
   line-height: 1.2;
 }
-
-@keyframes providerInvite {
-  0%, 100% { box-shadow: 0 2px 4px rgba(22,56,41,.08), 0 14px 32px rgba(22,56,41,.16); }
-  50%      { box-shadow: 0 2px 4px rgba(22,56,41,.08), 0 14px 32px rgba(22,56,41,.16), 0 0 0 5px rgba(240,194,90,.75); }
+.provider-name::after {
+  /* small "more" chevron that turns into a close mark when open */
+  content: "";
+  position: absolute;
+  right: 1.25rem; bottom: 1.35rem;
+  width: .6rem; height: .6rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .3s ease;
 }
-.carousel-btn.inviting { animation: providerInvite 2.1s ease-in-out infinite; }
+.provider-btn.is-selected .provider-name::after { transform: rotate(135deg); }
 
-/* Provider info panel */
-.info-column { display: flex; align-items: center; justify-content: center; min-height: 280px; }
-.info-panel  { width: 100%; max-width: 440px; }
-
-.info-placeholder,
-.info-hint {
-  background: var(--pine);
-  color: #fff;
-  padding: 1.75rem 1.5rem;
-  border-radius: var(--radius-lg);
-  text-align: center;
-  font-size: 1.05rem;
-  line-height: 1.55;
-}
-.info-hint { animation: infoFadeIn .35s ease; }
-.info-hint .hint-cursor {
-  display: block;
-  font-size: 2rem;
-  margin-bottom: .6rem;
-  animation: hintTap 1.6s ease-in-out infinite;
+.provider-btn.is-hidden {
+  opacity: 0;
+  transform: scale(.97);
+  pointer-events: none;
 }
 
-.info-card {
+/* Description panel: covers the other doctor's half */
+.provider-detail {
+  position: absolute;
+  top: var(--pad);
+  bottom: var(--pad);
+  right: var(--pad);
+  width: calc((100% - 2 * var(--pad) - var(--pgap)) / 2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
   background: var(--paper);
-  color: var(--ink);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
-  text-align: left;
-  animation: infoFadeIn .35s ease;
+  overflow-y: auto;
+  visibility: hidden;
+  transform: translateX(calc(100% + 2 * var(--pad) + 4px));
+  transition: transform .45s cubic-bezier(.2, .75, .25, 1), visibility 0s linear .45s;
 }
+.providers[data-side="left"] .provider-detail {
+  right: auto;
+  left: var(--pad);
+  transform: translateX(calc(-100% - 2 * var(--pad) - 4px));
+}
+.providers.is-open .provider-detail {
+  visibility: visible;
+  transform: none;
+  transition: transform .45s cubic-bezier(.2, .75, .25, 1), visibility 0s;
+}
+
+.provider-thumb { display: none; }   /* only used on phones */
+
 .info-title {
-  font-family: var(--font-head);
-  color: var(--pine);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.15;
-  margin-bottom: .6rem;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin-bottom: .75rem;
 }
-.info-blurb { font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft); margin-bottom: 1.25rem; }
+.info-title:focus { outline: none; }
+.info-title:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 4px; }
+.info-blurb {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 42ch;
+  margin-bottom: 1.75rem;
+}
 .info-back {
+  display: inline-flex; align-items: center;
+  min-height: 48px;
+  padding: .6rem 1.4rem;
   font: inherit;
   font-weight: 700;
-  font-size: .95rem;
-  background: transparent;
-  color: var(--pine);
-  border: 2px solid var(--pine);
-  padding: .45rem 1.1rem;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--pine);
+  border: 0;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color .2s ease;
 }
-.info-back:hover { background: var(--mist); }
+.info-back:hover { background: var(--pine-deep); }
 
-@keyframes infoFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Phones: the description takes the whole area and shows a small photo */
+@media (max-width: 640px) {
+  .provider-name { padding: 2.25rem .85rem .8rem; }
+  .provider-name::after { right: .85rem; bottom: 1rem; width: .5rem; height: .5rem; }
+
+  .providers.is-open .provider-menu { display: none; }
+  .provider-detail {
+    width: calc(100% - 2 * var(--pad));
+  }
+  .providers.is-open .provider-detail {
+    position: relative;
+    top: auto; bottom: auto; left: auto; right: auto;
+    width: 100%;
+    animation: providerSlideFromRight .4s cubic-bezier(.2, .75, .25, 1);
+  }
+  .providers.is-open[data-side="left"] .provider-detail { animation-name: providerSlideFromLeft; }
+  .provider-thumb {
+    display: block;
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 4px solid var(--leaf-wash);
+    margin-bottom: 1rem;
+  }
 }
-@keyframes hintTap {
-  0%, 100% { transform: translateX(0); }
-  30%      { transform: translateX(-9px); }
-  55%      { transform: translateX(2px); }
-}
+@keyframes providerSlideFromRight { from { transform: translateX(105%); } to { transform: none; } }
+@keyframes providerSlideFromLeft  { from { transform: translateX(-105%); } to { transform: none; } }
 
 /* ==========================================================================
    About + new patients
@@ -780,7 +842,6 @@ iframe:focus-visible {
   .nav-links li:not(:last-child) { border-bottom: 1px solid var(--mist); }
   .nav-links a { width: 100%; padding: 1rem var(--gutter); border-radius: 0; }
 
-  #home > .grid-container,
   #about .about-top,
   #services .services-grid,
   #visit .visit-grid,
@@ -807,6 +868,18 @@ iframe:focus-visible {
 .site-header.nav-tighter .navbar > .phone-group .phone-btn-text { width: 44px; padding: 0; }
 .site-header.nav-tighter .navbar > .phone-group .phone-btn-text span {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Third step: long menu labels (e.g. "Oportunidades profesionales") wrap onto two lines */
+.site-header.nav-wrap .nav-links { align-items: center; }
+.site-header.nav-wrap .nav-links a {
+  white-space: normal;
+  max-width: 8.5rem;
+  line-height: 1.15;
+  text-align: center;
+  padding-top: .3rem;
+  padding-bottom: .3rem;
+  border-radius: var(--radius-md);
 }
 
 /* Spanish: no "Horario actual:" label anywhere in the top bar */
@@ -885,6 +958,7 @@ html:has(#lang-select option[value="es"]:checked) .site-header .navbar .hours-la
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .skip-link, .nav-links, .nav-toggle span, .phone-btn { transition: none; }
-  .info-card, .info-hint, .info-hint .hint-cursor,
-  .carousel-btn.inviting, .announcement-track { animation: none; }
+  .announcement-track, .provider-detail { animation: none !important; }
+  .provider-btn, .provider-photo, .provider-detail, .providers-hint,
+  .provider-name::after { transition: none !important; }
 }
