@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="global.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -33,10 +33,10 @@
     <div class="site-header">
     <nav class="navbar">
         <div class="nav-logo unhighlightable">
-            <a href="index.html">
-                <img src="WFM_logo_green.png" alt="WFM Logo">
+            <a href="index.html" class="brand">
+                <img src="WFM_logo_green.png" alt="" width="44" height="44">
+                <span class="brand-name">Wang<br>Family Medicine</span>
             </a>
-            <a href="index.html">Wang <br> Family Medicine</a>
         </div>
         <select id="lang-select" class="lang-select unhighlightable" aria-label="Language">
             <option value="en">English</option>
@@ -64,13 +64,13 @@
             <ul class="phone-links">
                 <li class="phone-label unhighlightable" data-i18n="call_now">Call Now</li>
                 <li>
-                    <a class="unhighlightable phone-btn phone-btn-call" href="tel:+16264478000">☏ (626) 447-8000</a>
+                    <a class="unhighlightable phone-btn phone-btn-call" href="tel:+16264478000"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>(626) 447-8000</span></a>
                 </li>
             </ul>
             <ul class="phone-links">
                 <li class="phone-label unhighlightable" data-i18n="text_label">Text</li>
                 <li>
-                    <a class="unhighlightable phone-btn phone-btn-text" href="sms:+16267757054">(626) 775-7054</a>
+                    <a class="unhighlightable phone-btn phone-btn-text" href="sms:+16267757054"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 4V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>(626) 775-7054</span></a>
                 </li>
             </ul>
         </div>
@@ -79,6 +79,43 @@
         <div class="announcement-track" id="announcement-track"></div>
     </div>
     </div>
+    <script>
+      /* Header fit: if the top bar's contents don't fit on one line (longer
+         translations, browser zoom), step down to a tighter layout, then to
+         the menu-button layout. Re-checks on resize, language change and
+         once web fonts finish loading. */
+      (function () {
+        var header = document.querySelector('.site-header');
+        var nav = header && header.querySelector('.navbar');
+        if (!nav) return;
+        var pending = false;
+        function overflowing() { return nav.scrollWidth > nav.clientWidth + 1; }
+        // Each step saves a little more room; the menu button is the last resort.
+        var steps = [[], ['nav-tight'], ['nav-tight', 'nav-tighter'], ['nav-compact']];
+        var all = ['nav-tight', 'nav-tighter', 'nav-compact'];
+        function fit() {
+          pending = false;
+          for (var i = 0; i < steps.length; i++) {
+            all.forEach(function (c) { header.classList.remove(c); });
+            steps[i].forEach(function (c) { header.classList.add(c); });
+            if (!overflowing()) return;
+          }
+        }
+        function schedule() {
+          if (pending) return;
+          pending = true;
+          requestAnimationFrame(fit);
+        }
+        fit();
+        window.addEventListener('resize', schedule);
+        var lang = document.getElementById('lang-select');
+        if (lang) lang.addEventListener('change', function () { setTimeout(schedule, 0); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+        if ('MutationObserver' in window) {
+          new MutationObserver(schedule).observe(nav, { childList: true, characterData: true, subtree: true });
+        }
+      })();
+    </script>
 
     <main id="apply" tabindex="-1">
         <div class="apply-inner">
@@ -99,31 +136,31 @@
                 <div class="manager-role" data-i18n="manager_role">Practice Manager</div>
 
                 <div class="contact-row">
-                    <div class="contact-ico unhighlightable" aria-hidden="true">✉</div>
+                    <div class="contact-ico unhighlightable" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
                     <div class="contact-meta">
                         <span class="contact-kind" data-i18n="contact_email">Email</span>
                         <a href="mailto:dridawwang@gmail.com">dridawwang@gmail.com</a>
                     </div>
                 </div>
                 <div class="contact-row">
-                    <div class="contact-ico unhighlightable" aria-hidden="true">☏</div>
+                    <div class="contact-ico unhighlightable" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg></div>
                     <div class="contact-meta">
                         <span class="contact-kind" data-i18n="contact_call">Call</span>
                         <a href="tel:+16264478000">(626) 447-8000</a>
                     </div>
                 </div>
                 <div class="contact-row">
-                    <div class="contact-ico unhighlightable" aria-hidden="true">🗨</div>
+                    <div class="contact-ico unhighlightable" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 4V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
                     <div class="contact-meta">
                         <span class="contact-kind" data-i18n="contact_text">Text</span>
                         <a href="sms:+16267757054">(626) 775-7054</a>
                     </div>
                 </div>
                 <div class="contact-row">
-                    <div class="contact-ico unhighlightable" aria-hidden="true">⚑</div>
+                    <div class="contact-ico unhighlightable" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg></div>
                     <div class="contact-meta">
                         <span class="contact-kind" data-i18n="contact_office">Office</span>
-                        <span class="contact-value"><a  href="https://share.google/76EV7Pz4HS83seXYa">20 E Huntington Dr, Arcadia, CA 91006</a></span>
+                        <span class="contact-value"><a href="https://share.google/76EV7Pz4HS83seXYa">20 E Huntington Dr, Arcadia, CA 91006</a></span>
                     </div>
                 </div>
 
