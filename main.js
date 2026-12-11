@@ -209,10 +209,7 @@ function applyLanguage(lang) {
   if (footerLine) footerLine.textContent = t.footer.replace('{year}', new Date().getFullYear());
   if (typeof refreshStatus === 'function') refreshStatus();
   if (typeof buildAnnouncement === 'function') buildAnnouncement();
-  if (typeof infoPanel !== 'undefined' && infoPanel) {
-    if (selected && selectedKey && typeof showInfo === 'function') showInfo(selectedKey);
-    else if (!selected && typeof showHint === 'function') showHint();
-  }
+  if (typeof renderProvider === 'function') renderProvider();
   const sel = document.getElementById('lang-select');
   if (sel && sel.value !== currentLang) sel.value = currentLang;
 }
@@ -381,135 +378,89 @@ function buildAnnouncement() {
 }
 
 /* -------------------------------------------------------------------------
-   4. Provider carousel
+   4. Provider menu
+   Two photo buttons side by side. Choosing one slides its description in
+   over the other doctor's half; "Back to menu" slides it out again.
    ------------------------------------------------------------------------- */
 
-const carousel  = document.getElementById('carousel');
-const infoPanel = document.getElementById('info-panel');
-
-function showInfo(key) {
-  if (!infoPanel) return;
-  const t = translations[currentLang];
-  infoPanel.innerHTML = `
-    <div class="info-card">
-      <h3 class="info-title">${PROVIDERS[key]}</h3>
-      <p class="info-blurb">${t['blurb_' + key]}</p>
-      <button class="info-back" type="button">${t.info_back}</button>
-    </div>
-  `;
-  infoPanel.querySelector('.info-back').addEventListener('click', resume);
-}
-function showHint() {
-  if (!infoPanel) return;
-  const t = translations[currentLang];
-  infoPanel.innerHTML = `
-    <div class="unhighlightable info-hint">
-      <span class="hint-cursor" aria-hidden="true">&#11013;</span>
-      ${t.info_hint}
-    </div>
-  `;
-}
-function resume() {
-  selected = false;
-  selectedKey = null;
-  showHint();
-}
-
 const PROVIDERS = {
-  ryan: 'Dr. Ryan Wang DO',
-  ida: 'Dr. Ida Wang MD'
+  ryan: 'Dr. Ryan Wang, DO',
+  ida: 'Dr. Ida Wang, MD'
 };
 
-(function initCarousel() {
-  if (!carousel) return;
+const providers      = document.getElementById('providers');
+const providerDetail = document.getElementById('provider-detail');
+const providerHint   = document.getElementById('providers-hint');
+const providerBtns   = providers ? Array.from(providers.querySelectorAll('.provider-btn')) : [];
 
-  const items     = Array.from(carousel.querySelectorAll('.carousel-btn'));
-  const radius    = 160;
-  const theta     = 360 / items.length;
-  const autoSpeed = 0.1;
-  const reduceMotion = window.matchMedia
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Fill the description in the current language (also called on language change).
+function renderProvider() {
+  if (!providerDetail || !selectedKey) return;
+  const t = translations[currentLang];
+  providerDetail.querySelector('.info-title').textContent = PROVIDERS[selectedKey];
+  providerDetail.querySelector('.info-blurb').textContent =
+    t['blurb_' + selectedKey] || translations.en['blurb_' + selectedKey];
+}
 
-  let angle       = 0;   // current ring rotation
-  let targetAngle = 0;   // where we ease to when a card is selected
-  let dragging    = false;
-  let lastX       = 0;
-  let moved       = 0;
-  let pressTarget = null;
+function openProvider(btn) {
+  const key = btn.dataset.key;
+  if (!PROVIDERS[key]) return;
+  selected = true;
+  selectedKey = key;
 
-  function render() {
-    carousel.style.transform = `translateZ(-${radius}px)`;
-    items.forEach((item, i) => {
-      const itemAngle = i * theta + angle;
-      item.style.transform =
-        `rotateY(${itemAngle}deg) translateZ(${radius}px) rotateY(${-itemAngle}deg)`;
-    });
-  }
-  function tick() {
-    if (selected) {
-      angle += (targetAngle - angle) * (reduceMotion ? 1 : 0.12);
-    } else if (!dragging && !reduceMotion) {
-      angle += autoSpeed;
-    }
-    render();
-    requestAnimationFrame(tick);
-  }
-  tick();
+  const photo = btn.querySelector('.provider-photo');
+  const thumb = providerDetail.querySelector('.provider-thumb');
+  if (photo && thumb) thumb.src = photo.currentSrc || photo.src;
+  renderProvider();
 
-  function selectButton(btn) {
-    const key = btn.dataset.key;
-    if (!PROVIDERS[key]) return;
-    items.forEach((b) => b.classList.remove('inviting'));
-    const i = items.indexOf(btn);
-    let target = -i * theta;
-    while (target - angle > 180)  target -= 360;
-    while (target - angle < -180) target += 360;
-    targetAngle = target;
-    selected = true;
-    selectedKey = key;
-    showInfo(key);
-  }
+  // The description covers the other doctor's half, so it slides in from that side.
+  providers.dataset.side = providerBtns.indexOf(btn) === 0 ? 'right' : 'left';
 
-  function startDrag(x, target) {
-    dragging = true;
-    lastX = x;
-    moved = 0;
-    pressTarget = target ? target.closest('.carousel-btn') : null;
-    carousel.classList.add('dragging');
-  }
-  function moveDrag(x) {
-    if (!dragging) return;
-    const dx = x - lastX;
-    lastX = x;
-    moved += Math.abs(dx);
-    if (!selected) angle += dx * 0.5;
-  }
-  function endDrag() {
-    if (!dragging) return;
-    dragging = false;
-    carousel.classList.remove('dragging');
-    if (moved < 6 && pressTarget) selectButton(pressTarget);
-    pressTarget = null;
-  }
+  providerBtns.forEach((b) => {
+    const isThis = b === btn;
+    b.classList.toggle('is-selected', isThis);
+    b.classList.toggle('is-hidden', !isThis);
+    b.inert = !isThis;
+    b.setAttribute('aria-expanded', isThis ? 'true' : 'false');
+  });
+  providerDetail.inert = false;
+  providers.classList.add('is-open');
+  if (providerHint) providerHint.classList.add('is-hidden');
 
-  carousel.addEventListener('mousedown', (e) => { startDrag(e.clientX, e.target); e.preventDefault(); });
-  window.addEventListener('mousemove', (e) => moveDrag(e.clientX));
-  window.addEventListener('mouseup', endDrag);
-  carousel.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientX, e.target), { passive: true });
-  window.addEventListener('touchmove', (e) => { if (dragging) moveDrag(e.touches[0].clientX); }, { passive: true });
-  window.addEventListener('touchend', endDrag);
+  providerDetail.querySelector('.info-title').focus({ preventScroll: true });
+}
 
-  items.forEach((btn) => {
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        selectButton(btn);
-      }
+function closeProvider() {
+  if (!selected) return;
+  const lastBtn = providerBtns.find((b) => b.dataset.key === selectedKey);
+  selected = false;
+  selectedKey = null;
+
+  providers.classList.remove('is-open');
+  providerDetail.inert = true;
+  providerBtns.forEach((b) => {
+    b.classList.remove('is-selected', 'is-hidden');
+    b.inert = false;
+    b.setAttribute('aria-expanded', 'false');
+  });
+  if (providerHint) providerHint.classList.remove('is-hidden');
+  if (lastBtn) lastBtn.focus({ preventScroll: true });
+}
+
+(function initProviders() {
+  if (!providers || !providerDetail) return;
+
+  providerBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      // Tapping the open doctor's photo again also returns to the menu.
+      if (selected && selectedKey === btn.dataset.key) closeProvider();
+      else openProvider(btn);
     });
   });
-
-  items.forEach((btn) => btn.classList.add('inviting'));
-  showHint();
+  providerDetail.querySelector('.info-back').addEventListener('click', closeProvider);
+  providers.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeProvider();
+  });
 })();
 
 /* -------------------------------------------------------------------------
