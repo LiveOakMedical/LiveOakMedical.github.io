@@ -1,17 +1,3 @@
-/* ==========================================================================
-   Wang Family Medicine — global.css
-   Shared by index.html, apply.html and privacy.html.
-
-   Palette is built around the green of the WFM logo.
-   Body type: Atkinson Hyperlegible (designed for low-vision readers).
-   Headings: Source Serif 4.
-
-   Behaviour hooks used by main.js are kept intact:
-   .carousel / .carousel-btn (3D ring), .dragging, .inviting, .info-*,
-   .status-badge.open|closed|holiday, .nav-toggle.open, .nav-links.open,
-   .hours-list li.today, .announcement-track (scrolling ticker).
-   ========================================================================== */
-
 :root {
   --pine: #1f4d3a;        /* primary: header text, headings, buttons */
   --pine-deep: #163829;   /* hover, footer */
