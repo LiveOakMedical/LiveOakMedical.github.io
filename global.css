@@ -355,10 +355,10 @@ iframe:focus-visible {
 .provider-btn.is-selected .provider-name::after { transform: rotate(135deg); }
 
 .provider-btn:not(.is-selected) .provider-name {
-  top: 80%;
+  top: 90%;
   left: 50%;
   right: auto;
-  bottom: auto;
+  bottom: 1px;
   transform: translate(-50%, -50%);
   width: max-content;
   max-width: 85%;
