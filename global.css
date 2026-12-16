@@ -354,8 +354,6 @@ iframe:focus-visible {
 }
 .provider-btn.is-selected .provider-name::after { transform: rotate(135deg); }
 
-/* Menu state: the name sits in the lower part of the portrait on a soft pill.
-   Once a doctor is chosen it moves to the bottom-left bar above. */
 .provider-btn:not(.is-selected) .provider-name {
   top: 80%;
   left: 50%;
