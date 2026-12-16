@@ -357,8 +357,11 @@ iframe:focus-visible {
 /* Menu state: the name sits in the middle of the portrait on a soft pill.
    Once a doctor is chosen it moves to the bottom-left bar above. */
 .provider-btn:not(.is-selected) .provider-name {
-  top: 50%; left: 50%; right: auto; bottom: auto;
-  transform: translate(-50%, -50%);
+  top: auto;
+  left: 50%;
+  right: auto;
+  bottom: clamp(1.5rem, 7%, 3.5rem);
+  transform: translateX(-50%);
   width: max-content;
   max-width: 85%;
   padding: .55em 1.25em;
@@ -369,8 +372,10 @@ iframe:focus-visible {
   text-align: center;
   transition: background-color .2s ease;
 }
+
 .provider-btn:not(.is-selected) .provider-name::after { display: none; }
 .provider-btn:not(.is-selected):hover .provider-name { background: var(--pine); }
+.provider-btn:not(.is-selected) .provider-name { bottom: 1rem; }
 
 .provider-btn.is-hidden {
   opacity: 0;
