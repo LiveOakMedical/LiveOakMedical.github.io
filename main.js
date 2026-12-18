@@ -56,7 +56,7 @@ const translations = {
     privacy_link: 'Notice of Privacy Practices',
     insurance_title: 'Insurance',
     insurance_body: "We accept most major PPO and HMO plans. Not sure about yours? Give us a call and we'll be glad to check.",
-    insurance_foot: "This list isn't exhaustive — call us and we'll confirm whether we take your specific plan.",
+    insurance_foot: "This list isn't exhaustive, call us and we'll confirm whether we take your specific plan.",
     services_title: 'Our Services', services_body: 'Comprehensive primary care for every stage of life.',
     svc_checkups_t: 'Checkups', svc_checkups_b: 'Annual visits and health screenings',
     svc_vaccinations_t: 'Vaccinations', svc_vaccinations_b: 'Routine and travel immunizations',
