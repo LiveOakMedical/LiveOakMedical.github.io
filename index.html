@@ -121,7 +121,6 @@
         if (!nav) return;
         var pending = false;
         function overflowing() { return nav.scrollWidth > nav.clientWidth + 1; }
-        // Each step saves a little more room; the menu button is the last resort.
         var steps = [[], ['nav-tight'], ['nav-tight', 'nav-tighter'],
                      ['nav-tight', 'nav-tighter', 'nav-wrap'], ['nav-compact']];
         var all = ['nav-tight', 'nav-tighter', 'nav-wrap', 'nav-compact'];
@@ -148,32 +147,7 @@
         }
       })();
     </script>
-    
-    <section id="home" tabindex="-1">
-        <h1 class="visually-hidden" data-i18n="home_h1">Wang Family Medicine - Primary Care in Arcadia, CA</h1>
-        <div class="home-heading">
-            <h2 class="providers-title" data-i18n="our_providers">Our Providers:</h2>
-            <p class="providers-hint" id="providers-hint" data-i18n="info_hint">Click a provider to see more information</p>
-        </div>
-        <div class="providers" id="providers">
-            <div class="provider-menu">
-                <button type="button" class="provider-btn" data-key="ryan" aria-expanded="false" aria-controls="provider-detail">
-                    <img src="ryanwangdo.jpg" alt="" class="provider-photo">
-                    <span class="provider-name">Dr. Ryan Wang, DO</span>
-                </button>
-                <button type="button" class="provider-btn" data-key="ida" aria-expanded="false" aria-controls="provider-detail">
-                    <img src="dridawangmd.webp" alt="" class="provider-photo">
-                    <span class="provider-name">Dr. Ida Wang, MD</span>
-                </button>
-            </div>
-            <div class="provider-detail" id="provider-detail" role="region" aria-labelledby="provider-detail-title" inert>
-                <img src="" alt="" class="provider-thumb">
-                <h3 class="info-title" id="provider-detail-title" tabindex="-1"></h3>
-                <p class="info-blurb"></p>
-                <button type="button" class="info-back" data-i18n="info_back">← Back to menu</button>
-            </div>
-        </div>
-    </section>
+
     <section id="about">
       <div class="section-inner">
         <div class="about-top">
@@ -206,6 +180,32 @@
           </aside>
         </div>
       </div>
+    </section>
+
+    <section id="home" tabindex="-1">
+        <h1 class="visually-hidden" data-i18n="home_h1">Wang Family Medicine - Primary Care in Arcadia, CA</h1>
+        <div class="home-heading">
+            <h2 class="providers-title" data-i18n="our_providers">Our Providers:</h2>
+            <p class="providers-hint" id="providers-hint" data-i18n="info_hint">Click a provider to see more information</p>
+        </div>
+        <div class="providers" id="providers">
+            <div class="provider-menu">
+                <button type="button" class="provider-btn" data-key="ryan" aria-expanded="false" aria-controls="provider-detail">
+                    <img src="ryanwangdo.jpg" alt="" class="provider-photo">
+                    <span class="provider-name">Dr. Ryan Wang, DO</span>
+                </button>
+                <button type="button" class="provider-btn" data-key="ida" aria-expanded="false" aria-controls="provider-detail">
+                    <img src="dridawangmd.webp" alt="" class="provider-photo">
+                    <span class="provider-name">Dr. Ida Wang, MD</span>
+                </button>
+            </div>
+            <div class="provider-detail" id="provider-detail" role="region" aria-labelledby="provider-detail-title" inert>
+                <img src="" alt="" class="provider-thumb">
+                <h3 class="info-title" id="provider-detail-title" tabindex="-1"></h3>
+                <p class="info-blurb"></p>
+                <button type="button" class="info-back" data-i18n="info_back">← Back to menu</button>
+            </div>
+        </div>
     </section>
     
     <section id="services">
