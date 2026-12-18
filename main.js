@@ -225,11 +225,11 @@ function applyLanguage(lang) {
 // Ranges are minutes from midnight; keys match JS getDay() (0 = Sun … 6 = Sat).
 const OFFICE_HOURS = {
   0: [],                          // Sunday    — Closed
-  1: [[540, 780], [840, 1080]],   // Monday    — 9–1, 2–6
-  2: [[540, 780], [840, 1080]],   // Tuesday   — 9–1, 2–6
+  1: [[540, 780], [840, 1020]],   // Monday    — 9–1, 2–5
+  2: [[540, 780], [840, 1020]],   // Tuesday   — 9–1, 2–5
   3: [[540, 780]],                // Wednesday — 9–1
-  4: [[540, 780], [840, 1080]],   // Thursday  — 9–1, 2–6
-  5: [[540, 780], [840, 1080]],   // Friday    — 9–1, 2–6
+  4: [[540, 780], [840, 1020]],   // Thursday  — 9–1, 2–5
+  5: [[540, 780], [840, 1020]],   // Friday    — 9–1, 2–5
   6: []                           // Saturday  — Closed
 };
 
@@ -245,16 +245,19 @@ function clinicNow() {
   const laString = new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' });
   return new Date(laString);
 }
+
 function dateKey(d) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
 }
+
 const DAY_KEYS = ['day_sun', 'day_mon', 'day_tue', 'day_wed', 'day_thu', 'day_fri', 'day_sat'];
 function dayName(wd) {
   return translations[currentLang][DAY_KEYS[wd]];
 }
+
 function formatTime(mins) {
   const h = Math.floor(mins / 60);
   const m = mins % 60;
@@ -270,6 +273,7 @@ function formatTime(mins) {
   let hh = h % 12; if (hh === 0) hh = 12;
   return m ? `${hh}:${String(m).padStart(2, '0')} ${period}` : `${hh} ${period}`;
 }
+
 function computeStatus() {
   const now  = clinicNow();
   const day  = now.getDay();
@@ -295,6 +299,7 @@ function computeStatus() {
   }
   return { state: closedState, kind: 'closed_generic' };
 }
+
 function statusText(res) {
   const t = translations[currentLang];
   switch (res.kind) {
@@ -305,6 +310,7 @@ function statusText(res) {
     default:                  return res.state === 'holiday' ? t.status_holiday : t.status_closed;
   }
 }
+
 function refreshStatus() {
   const now = clinicNow();
   const day = now.getDay();
@@ -321,10 +327,12 @@ function refreshStatus() {
     li.classList.toggle('today', Number(li.dataset.day) === day);
   });
 }
+
 function nextDayKey(key) {
   const [y, m, d] = key.split('-').map(Number);
   return dateKey(new Date(y, m - 1, d + 1));
 }
+
 function groupHolidays(keys) {
   const groups = [];
   keys.forEach((key) => {
@@ -334,6 +342,7 @@ function groupHolidays(keys) {
   });
   return groups;
 }
+
 function formatHolidayRange(startKey, endKey) {
   const t = translations[currentLang];
   const [, m1, d1] = startKey.split('-').map(Number);
@@ -352,6 +361,7 @@ function formatHolidayEntry(group) {
     ? formatHoliday(group.start)
     : formatHolidayRange(group.start, group.end);
 }
+
 function buildAnnouncement() {
   const track = document.getElementById('announcement-track');
   if (!track) return;
@@ -374,7 +384,7 @@ function buildAnnouncement() {
   const chunkWidth = track.scrollWidth;
   track.innerHTML = chunk + chunk;
   track.style.animation = '';
-  track.style.animationDuration = Math.max(chunkWidth / 60, 12) + 's';
+  track.style.animationDuration = Math.max(chunkWidth / 40, 12) + 's';
 }
 
 /* -------------------------------------------------------------------------
