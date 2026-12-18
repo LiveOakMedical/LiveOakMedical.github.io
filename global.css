@@ -268,7 +268,10 @@ iframe:focus-visible {
   padding: clamp(3.5rem, 8vw, 5.5rem) var(--gutter);
 }
 
-#home { background: var(--paper); }
+#home { 
+  background: var(--paper);
+  padding: clamp(2.5rem, 6vw, 4rem) 0 0;
+}
 
 .home-heading {
   max-width: calc(var(--wrap) + 2 * var(--gutter));
