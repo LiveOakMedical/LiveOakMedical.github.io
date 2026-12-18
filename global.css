@@ -268,13 +268,7 @@ iframe:focus-visible {
   padding: clamp(3.5rem, 8vw, 5.5rem) var(--gutter);
 }
 
-#home {
-  background:
-    linear-gradient(180deg, rgba(242,246,243,.92) 0%, rgba(242,246,243,.80) 100%),
-    url('WFM_back.jpg') center / cover no-repeat,
-    var(--mist);
-  padding: clamp(2.5rem, 6vw, 4rem) 0 0;   /* portraits run edge to edge and sit on the section's bottom */
-}
+#home { background: var(--paper); }
 
 .home-heading {
   max-width: calc(var(--wrap) + 2 * var(--gutter));
@@ -450,7 +444,13 @@ iframe:focus-visible {
 /* ==========================================================================
    About + new patients
    ========================================================================== */
-#about { background: var(--paper); }
+#about {
+  background:
+    linear-gradient(180deg, rgba(242,246,243,.92) 0%, rgba(242,246,243,.80) 100%),
+    url('WFM_back.jpg') center / cover no-repeat,
+    var(--mist);
+  padding: clamp(2.5rem, 6vw, 4rem) 0 0;
+}
 #about .section-inner { max-width: var(--wrap); margin: 0 auto; }
 #about .about-top {
   display: grid;
