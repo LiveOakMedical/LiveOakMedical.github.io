@@ -66,7 +66,7 @@ const translations = {
     svc_telehealth_t: 'Telehealth', svc_telehealth_b: 'Digital delivery of healthcare services and health education',
     office_hours: 'Office Hours',
     day_mon: 'Monday', day_tue: 'Tuesday', day_wed: 'Wednesday', day_thu: 'Thursday', day_fri: 'Friday', day_sat: 'Saturday', day_sun: 'Sunday',
-    hours_full: '9 AM–1 PM, 2–5 PM', hours_half: '9 AM–1 PM', closed: 'Closed',
+    hours_full: '9 AM–1 PM, 2–6 PM', hours_half: '9 AM–1 PM', closed: 'Closed',
     visit_title: 'Visit Us', get_directions: '➤ Get Directions',
      
     // Apply page
@@ -116,7 +116,7 @@ const translations = {
     svc_telehealth_t: 'Telemedicina', svc_telehealth_b: 'Prestación digital de servicios de salud y educación sanitaria',
     office_hours: 'Horario de atención',
     day_mon: 'Lunes', day_tue: 'Martes', day_wed: 'Miércoles', day_thu: 'Jueves', day_fri: 'Viernes', day_sat: 'Sábado', day_sun: 'Domingo',
-    hours_full: '9:00–13:00, 14:00–17:00', hours_half: '9:00–13:00', closed: 'Cerrado',
+    hours_full: '9:00–13:00, 14:00–18:00', hours_half: '9:00–13:00', closed: 'Cerrado',
     visit_title: 'Visítenos', get_directions: '➤ Cómo llegar',
      
     // Apply page
@@ -166,7 +166,7 @@ const translations = {
     svc_telehealth_t: '远程医疗', svc_telehealth_b: '数字化医疗服务和健康教育',
     office_hours: '营业时间',
     day_mon: '星期一', day_tue: '星期二', day_wed: '星期三', day_thu: '星期四', day_fri: '星期五', day_sat: '星期六', day_sun: '星期日',
-    hours_full: '上午9点–下午1点，下午2点–5点', hours_half: '上午9点–下午1点', closed: '休息',
+    hours_full: '上午9点–下午1点，下午2点–6点', hours_half: '上午9点–下午1点', closed: '休息',
     visit_title: '就诊信息', get_directions: '➤ 获取路线',
      
     // Apply page
@@ -225,11 +225,11 @@ function applyLanguage(lang) {
 // Ranges are minutes from midnight; keys match JS getDay() (0 = Sun … 6 = Sat).
 const OFFICE_HOURS = {
   0: [],                          // Sunday    — Closed
-  1: [[540, 780], [840, 1020]],   // Monday    — 9–1, 2–5
-  2: [[540, 780], [840, 1020]],   // Tuesday   — 9–1, 2–5
+  1: [[540, 780], [840, 1080]],   // Monday    — 9–1, 2–6
+  2: [[540, 780], [840, 1080]],   // Tuesday   — 9–1, 2–6
   3: [[540, 780]],                // Wednesday — 9–1
-  4: [[540, 780], [840, 1020]],   // Thursday  — 9–1, 2–5
-  5: [[540, 780], [840, 1020]],   // Friday    — 9–1, 2–5
+  4: [[540, 780], [840, 1080]],   // Thursday  — 9–1, 2–6
+  5: [[540, 780], [840, 1080]],   // Friday    — 9–1, 2–6
   6: []                           // Saturday  — Closed
 };
 
