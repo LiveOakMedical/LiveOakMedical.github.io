@@ -885,6 +885,11 @@ html:has(#lang-select option[value="es"]:checked) .site-header .navbar .hours-la
 .site-header.nav-compact .nav-links li:not(:last-child) { border-bottom: 1px solid var(--mist); }
 .site-header.nav-compact .nav-links a { width: 100%; padding: 1rem var(--gutter); border-radius: 0; }
 
+.legal-inner h3 { font-size: 1.15rem; margin: 1.4rem 0 .4rem; }
+.legal-inner section + section { margin-top: 1rem; }
+.legal-lead p:last-child,
+.legal-lead ul:last-child { margin-bottom: 0; }
+
 @media (max-width: 420px) {
   .navbar .hours-label,
   .site-header.nav-compact .hours-label { display: none; }
