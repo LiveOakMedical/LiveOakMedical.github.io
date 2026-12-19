@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -38,7 +37,7 @@
             <li><a href="index.html#about" data-i18n="nav_about">About</a></li>
             <li><a href="index.html#services" data-i18n="nav_services">Services</a></li>
             <li><a href="index.html#visit" data-i18n="nav_visit">Visit Us</a></li>
-            <li><a href="apply.html" data-i18n="nav_apply">Apply Now</a></li>
+            <li><a href="apply.html" data-i18n="nav_apply">Careers</a></li>
         </ul>
         <div class="hours-status unhighlightable">
             <div class="hours-label" data-i18n="current_hours">Current Hours:</div>
@@ -51,7 +50,7 @@
             <ul class="phone-links">
                 <li class="phone-label unhighlightable" data-i18n="call_now">Call Now</li>
                 <li>
-                    <a class="unhighlightable phone-btn phone-btn-call" href="tel:+16264478000"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>(626) 447-8000</span></a>
+                    <a class="unhighlightable phone-btn phone-btn-call" href="tel:+16264478000"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.250.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>(626) 447-8000</span></a>
                 </li>
             </ul>
             <ul class="phone-links">
@@ -67,17 +66,12 @@
     </div>
     </div>
     <script>
-      /* Header fit: if the top bar's contents don't fit on one line (longer
-         translations, browser zoom), step down to a tighter layout, then to
-         the menu-button layout. Re-checks on resize, language change and
-         once web fonts finish loading. */
       (function () {
         var header = document.querySelector('.site-header');
         var nav = header && header.querySelector('.navbar');
         if (!nav) return;
         var pending = false;
         function overflowing() { return nav.scrollWidth > nav.clientWidth + 1; }
-        // Each step saves a little more room; the menu button is the last resort.
         var steps = [[], ['nav-tight'], ['nav-tight', 'nav-tighter'],
                      ['nav-tight', 'nav-tighter', 'nav-wrap'], ['nav-compact']];
         var all = ['nav-tight', 'nav-tighter', 'nav-wrap', 'nav-compact'];
@@ -109,8 +103,201 @@
         <div class="legal-inner">
             <span class="legal-eyebrow unhighlightable">Your Privacy</span>
             <h1 class="legal-title">Notice of Privacy Practices</h1>
-            <p class="legal-effective">Effective date: [DATE] &nbsp;•&nbsp; Last updated: [DATE]</p>
-            <!-- Privacy Practice Page-->
+            <p class="legal-effective">Effective date: 12/18/2026 &nbsp;•&nbsp; Last updated: 12/18/2026</p>
+
+            <article>
+                <div class="legal-lead">
+                    <p>This notice describes:</p>
+                    <ul>
+                        <li>How health information about you may be used and disclosed</li>
+                        <li>Your rights with respect to your health information</li>
+                        <li>How to file a complaint concerning a violation of the privacy or security of your health information, or of your rights concerning your information</li>
+                    </ul>
+                    <p><strong>You have a right to a copy of this notice (in paper or electronic form) and to discuss it with Ronald Wang, Practice Manager, at <a href="tel:+16264478000">(626) 447-8000</a> or <a href="mailto:dridawang@gmail.com">dridawang@gmail.com</a> if you have any questions.</strong></p>
+                    <p>In this notice, your health information means your substance use disorder patient record.</p>
+                </div>
+
+                <section>
+                    <h2>Summary</h2>
+
+                    <h3>Your rights</h3>
+                    <p>You have the right to:</p>
+                    <ul>
+                        <li>Consent to most uses and disclosures of your health information</li>
+                        <li>Ask us to limit the information we share</li>
+                        <li>Get a copy of this privacy notice</li>
+                        <li>Discuss this notice with someone in our program</li>
+                        <li>Get a list of those with whom we’ve shared your electronic records</li>
+                        <li>Get a list of health care providers who have received your information through certain third parties</li>
+                        <li>Choose in advance whether to receive fundraising communications</li>
+                        <li>File a complaint if you believe your privacy rights have been violated</li>
+                    </ul>
+
+                    <h3>Your choices</h3>
+                    <p>With your consent, we can use and share your information as we:</p>
+                    <ul>
+                        <li>Treat you</li>
+                        <li>Run our organization</li>
+                        <li>Bill for our services</li>
+                        <li>Fulfill your requests to share information with your consent</li>
+                        <li>Prevent multiple program enrollments</li>
+                        <li>Report about court-referred treatment</li>
+                        <li>Report to prescription drug monitoring programs</li>
+                    </ul>
+
+                    <h3>Our uses and disclosures</h3>
+                    <p>We may use and share your information without your consent as we:</p>
+                    <ul>
+                        <li>Communicate within our program and with our contractors</li>
+                        <li>Help with medical emergencies</li>
+                        <li>Help with public health</li>
+                        <li>Report crimes (and threats of crimes) on our premises and suspected child abuse and neglect</li>
+                        <li>Aid scientific research</li>
+                        <li>Respond to audits and evaluations of our program</li>
+                        <li>Assist cause of death inquiries</li>
+                        <li>Respond to court orders</li>
+                    </ul>
+                    <p>In all these circumstances, we must protect your information and limit how we use and share it.</p>
+                </section>
+
+                <section>
+                    <h2>Your Rights</h2>
+                    <p>When it comes to your health information, you have certain rights. This section explains your rights and some of our responsibilities to help you.</p>
+
+                    <h3>Provide consent when we use or share your information for most purposes</h3>
+                    <ul>
+                        <li>You may provide a single consent for all future uses or disclosures for treatment, payment, and health care operations purposes.</li>
+                        <li>You may provide consent for more limited purposes (for example, to only disclose information to another health care provider for your treatment); however, doing so may affect the services we can provide you or how you pay for services.</li>
+                        <li>You may provide a general consent to share your information through certain third parties, such as a health information network or a research institution, where your treating health care providers can access it.</li>
+                    </ul>
+
+                    <h3>Ask us to limit what we use or share</h3>
+                    <ul>
+                        <li>You can ask us not to use or share certain health information for treatment, payment, or our health care operations after you have provided consent for all those purposes. We are not required to agree to your request, and we may say “no” if, for example, it could affect your care. If we agree to your request, we may still share this information in the event that you need emergency treatment.</li>
+                        <li>If you pay for a service or health care item out-of-pocket in full, you can ask us not to share that information for the purpose of payment or our health care operations with your health insurer. We will say “yes” unless a law requires us to share that information.</li>
+                    </ul>
+
+                    <h3>Get a copy of this privacy notice</h3>
+                    <p>You can ask for a paper copy of this notice at any time, even if you have agreed to receive the notice electronically. We will provide you with a paper copy promptly.</p>
+
+                    <h3>Discuss this notice with someone in our program</h3>
+                    <p>You can ask questions or obtain more information about this notice and our privacy practices by calling or emailing the contact person at the top of this notice.</p>
+
+                    <h3>Choose in advance about fundraising</h3>
+                    <p>You have the right to a clear and obvious notice in advance of, and a choice about whether to receive, fundraising communications for our program.</p>
+
+                    <h3>File a complaint if you feel your rights are violated</h3>
+                    <ul>
+                        <li>You can complain if you feel we have violated your rights by contacting us using the contact information at the bottom of this page.</li>
+                        <li>You can file a complaint with the U.S. Department of Health and Human Services’ Office for Civil Rights by sending a letter to 200 Independence Avenue, S.W., Washington, D.C. 20201, calling <a href="tel:+18776966775">1-877-696-6775</a>, or visiting <a href="https://www.hhs.gov/hipaa/filing-a-complaint/index.html">hhs.gov/hipaa/filing-a-complaint</a>.</li>
+                        <li>We will not retaliate against you for filing a complaint.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Your Choices</h2>
+                    <p><strong>How do we typically use or share your health information?</strong> With your consent, we typically use or share your health information in the following ways.</p>
+
+                    <h3>Treat you</h3>
+                    <p>We can use your health information and share it with other professionals who are treating you.</p>
+                    <p><em>Example:</em> A doctor treating you for a chronic condition asks a doctor at our program about your health condition and medications you are taking, for example, to avoid complications.</p>
+
+                    <h3>Run our organization</h3>
+                    <p>We can use and share your health information to run our program, improve your care, and contact you when necessary.</p>
+                    <p><em>Example:</em> We use health information about you to manage your treatment and services.</p>
+
+                    <h3>Bill for your services</h3>
+                    <p>We can use and share your health information to bill and get payment from health plans or other entities.</p>
+                    <p><em>Example:</em> We give information about you to your health insurance plan so it will pay for your services.</p>
+
+                    <h3>Other uses with your consent</h3>
+                    <p>With your consent, we may also use and share your information:</p>
+                    <ul>
+                        <li>To whomever you name in a consent to share your information</li>
+                        <li>To prevent multiple enrollments in withdrawal management or maintenance treatment programs</li>
+                        <li>To report participation in treatment required by the criminal justice system</li>
+                        <li>To report prescribed substance use disorder treatment medications to a state prescription drug monitoring program when required by law</li>
+                    </ul>
+
+                    <h3>You can choose someone to act for you</h3>
+                    <ul>
+                        <li>If someone has authority to act as your personal representative, such as if someone has your medical power of attorney or if someone is your legal guardian, that person can exercise your rights and make choices about your health information.</li>
+                        <li>We will make sure the person has this authority and can act for you before we take any action.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Our Uses and Disclosures</h2>
+                    <p><strong>How else can we use or share your health information?</strong> We are allowed or required to share your information in certain ways without your consent – usually in ways that contribute to the public good, such as public health and research. We have to meet many conditions in the law before we can share your information for these purposes.</p>
+
+                    <h3>To communicate within our program and with contractors</h3>
+                    <p>We can share your information within our program, with an organization that has administrative control over our program, and with contractors who help us run our program.</p>
+
+                    <h3>For medical emergencies</h3>
+                    <p>We can share your information during a bona fide medical emergency with the personnel and health care providers responding to your emergency, even when you are unable to consent because of the emergency.</p>
+                    <p>We can also share your identifying information to assist the federal Food and Drug Administration in notifying you or your doctor about unsafe products you may be using.</p>
+
+                    <h3>Help with public health</h3>
+                    <p>We can share health information that does not identify you for certain situations such as:</p>
+                    <ul>
+                        <li>Preventing disease</li>
+                        <li>Reporting adverse reactions to medications</li>
+                    </ul>
+
+                    <h3>Aid scientific research</h3>
+                    <p>We can use or share your information to conduct or help with health research. Researchers cannot include any patient identifying information in their reports about the research.</p>
+
+                    <h3>Respond to management and financial audits and program evaluations</h3>
+                    <p>We can use or share your information to improve the quality of our services, obtain needed credentials, and cooperate with oversight agencies for activities authorized by law, as long as those who view or receive the information agree to destroy or return the information when they are finished and agree not to use it against you.</p>
+
+                    <h3>Assist with cause of death inquiries</h3>
+                    <p>We can share patient identifying information about a deceased patient as required or allowed by laws that collect information relating to cause of death.</p>
+
+                    <h3>Report suspected child abuse and neglect</h3>
+                    <p>We will only report the information required by law.</p>
+
+                    <h3>Prevent or reduce crime in our program</h3>
+                    <p>We may report to law enforcement when a patient commits or threatens to commit a crime within our program or against our staff.</p>
+                </section>
+
+                <section>
+                    <h2>Redisclosure According to HIPAA</h2>
+                    <p>When you consent to uses and disclosures for all future treatment and payment purposes and to run our business, we may share your information with other substance use disorder treatment programs, doctors’ offices, and health care businesses for those activities. If the person who receives it is subject to HIPAA, then they are allowed to use and share your information again without your consent for the purposes that HIPAA allows. Your information still cannot be used in legal proceedings against you unless (1) you consent or (2) based on a Part 2 court order and a subpoena (or similar legal requirement).</p>
+                </section>
+
+                <section>
+                    <h2>Legal Proceedings and Court Orders</h2>
+                    <p>We must follow certain procedures before using or sharing your information for investigations and legal proceedings.</p>
+                    <ul>
+                        <li>We will not use or share your information or provide testimony about your information in any civil, administrative, criminal, or legislative proceedings against you without your written consent or a court order.</li>
+                        <li>We will only respond to a court order to use or share your health information if it is accompanied by a subpoena or other similar legal mandate requiring us to comply.</li>
+                        <li>We will only use or share your information in proceedings against you based on a court order after we have received notice and an opportunity to be heard or you tell us that you have received notice.</li>
+                        <li>We may use or share your information to respond to legal proceedings against our program based on a court order and you may not be notified in advance. You have the right to seek to overturn or change the court order after you learn about it.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Our Responsibilities</h2>
+                    <ul>
+                        <li>We are required to obtain your consent for most uses and sharing of your information.</li>
+                        <li>We are required by law to maintain the privacy and security of your information.</li>
+                        <li>We must let you know promptly if a breach occurs that may have compromised the privacy or security of your information.</li>
+                        <li>We must follow the duties and privacy practices described in this notice and give you a copy of it.</li>
+                        <li>We will not use or share your information other than as described in this notice unless you tell us we can in writing. If you tell us we can, you may change your mind at any time. Let us know in writing if you change your mind.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Changes to the Terms of This Notice</h2>
+                    <p>We are required to follow the terms of this notice that are currently in effect. We can change the terms of this notice, and the changes will apply to all information we have about you. The new notice will be available upon request in our office and on our website.</p>
+                </section>
+
+                <section>
+                    <h2>Effective Date</h2>
+                    <p>This notice is effective as of 12/18/2026.</p>
+                </section>
+            </article>
+
             <h2>Contact us</h2>
             <p class="legal-contact">
                 <strong>Ronald Wang</strong>, Practice Manager<br>
@@ -127,7 +314,6 @@
         <p class="footer-links"><a href="privacy.html" data-i18n="privacy_link">Notice of Privacy Practices</a></p>
     </footer>
 
-    <!-- main.js script  -->
     <script src="main.js"></script>
 </body>
 </html>
