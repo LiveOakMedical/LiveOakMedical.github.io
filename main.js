@@ -384,7 +384,7 @@ function buildAnnouncement() {
   const chunkWidth = track.scrollWidth;
   track.innerHTML = chunk + chunk;
   track.style.animation = '';
-  track.style.animationDuration = Math.max(chunkWidth / 40, 12) + 's';
+  track.style.animationDuration = Math.max(chunkWidth / 30, 12) + 's';
 }
 
 /* -------------------------------------------------------------------------
