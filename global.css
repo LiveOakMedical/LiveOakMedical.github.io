@@ -418,7 +418,6 @@ html:has(#lang-select option[value="es"]:checked) .site-header .navbar .hours-la
   width: 50%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
   padding: clamp(1.5rem, 5vw, 5rem);
   background: var(--paper);
@@ -453,6 +452,30 @@ html:has(#lang-select option[value="es"]:checked) .site-header .navbar .hours-la
   max-width: 42ch;
   margin-bottom: 2rem;
 }
+.info-certs { width: 100%; margin-bottom: 2rem; }
+.info-certs-title {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--pine);
+  margin-bottom: .75rem;
+}
+.info-certs-list { display: flex; flex-wrap: wrap; gap: .75rem; }
+.info-certs-list a {
+  display: block;
+  padding: 5px;
+  background: var(--paper);
+  border: 1px solid var(--sage);
+  border-radius: 8px;
+  transition: border-color .2s ease;
+}
+.info-certs-list a:hover { border-color: var(--leaf); }
+.info-certs-list img { height: 110px; width: auto; border-radius: 4px; }
+
+.provider-detail::before,
+.provider-detail::after { content: ""; margin: auto; }
+.provider-detail > * { flex-shrink: 0; }
 .info-back {
   display: inline-flex; align-items: center;
   min-height: 48px;
