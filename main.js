@@ -235,10 +235,14 @@ const OFFICE_HOURS = {
 
 // Holiday closures as 'YYYY-MM-DD'.
 const HOLIDAYS = [
-  '2026-09-07',   // Labor Day
-  '2026-11-26',   // Thanksgiving
-  '2026-12-25',   // Christmas
-  '2027-01-01',   // New Year's Day
+   '2026-09-07',   // Labor Day
+   '2026-11-26',   // Thanksgiving
+   '2026-12-25',   // Christmas
+   '2026-12-28',   // Christmas
+   '2026-12-29',   // Christmas
+   '2026-12-30',   // Christmas
+   '2026-12-31',   // Christmas
+   '2027-01-01',   // New Year's Day
 ];
 
 function clinicNow() {
