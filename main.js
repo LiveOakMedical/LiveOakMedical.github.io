@@ -65,7 +65,7 @@ const translations = {
     status_open_until: 'Open until {time}', status_closed_until: 'Closed until {time}',
     status_closed_tomorrow: 'Closed until tomorrow', status_closed_until_day: 'Closed until {day}',
     call_now: 'Call Now', or: '-or-', text_label: 'Text',
-    our_providers: 'Our Providers:', info_back: '← Back to menu', info_hint: 'Click a provider to see more information',
+    our_providers: 'Our Providers:', info_back: '← Back to menu', certs_title: 'Certificates', cert_alt: 'Certificate {n}, {name}', info_hint: 'Click a provider to see more information',
     blurb_ryan: 'Board-certified in family medicine, Dr. Ryan Wang focuses on preventive care and chronic disease management for patients of every age.',
     blurb_ida: "Dr. Ida Wang provides comprehensive primary care with a special interest in women's health and geriatric medicine.",
     skip_link: 'Skip to main content',
@@ -114,7 +114,7 @@ const translations = {
     status_open_until: 'Abierto hasta las {time}', status_closed_until: 'Cerrado hasta las {time}',
     status_closed_tomorrow: 'Cerrado hasta mañana', status_closed_until_day: 'Cerrado hasta el {day}',
     call_now: 'Llamar', or: '-o-', text_label: 'Mensaje',
-    our_providers: 'Nuestros médicos:', info_back: '← Volver al menú', info_hint: 'Haga clic en un médico para ver más información',
+    our_providers: 'Nuestros médicos:', info_back: '← Volver al menú', certs_title: 'Certificados', cert_alt: 'Certificado {n}, {name}', info_hint: 'Haga clic en un médico para ver más información',
     blurb_ryan: 'Certificado en medicina familiar, el Dr. Ryan Wang se enfoca en la atención preventiva y el manejo de enfermedades crónicas para pacientes de todas las edades.',
     blurb_ida: 'La Dra. Ida Wang ofrece atención primaria integral, con un interés especial en la salud de la mujer y la medicina geriátrica.',
     skip_link: 'Saltar al contenido principal',
@@ -163,7 +163,7 @@ const translations = {
     status_open_until: '营业至{time}', status_closed_until: '休息至{time}',
     status_closed_tomorrow: '休息至明天', status_closed_until_day: '休息至{day}',
     call_now: '致电', or: '或', text_label: '短信',
-    our_providers: '我们的医生：', info_back: '← 返回菜单', info_hint: '点击医生查看更多信息',
+    our_providers: '我们的医生：', info_back: '← 返回菜单', certs_title: '资质证书', cert_alt: '{name}，证书 {n}', info_hint: '点击医生查看更多信息',
     blurb_ryan: '王瑞恩医生是家庭医学认证医生，专注于各年龄段患者的预防保健和慢性病管理。',
     blurb_ida: '王伊达医生提供全面的初级保健服务，尤其专注于妇科健康和老年医学领域。',
     skip_link: '跳至主要内容',
@@ -413,6 +413,11 @@ const PROVIDERS = {
   ida: 'Dr. Ida Wang, MD'
 };
 
+const CERTIFICATES = {
+  ryan: ['certificates/ryan-1.jpg', 'certificates/ryan-2.jpg', 'certificates/ryan-3.jpg'],
+  ida: ['certificates/ida-1.jpg', 'certificates/ida-2.jpg', 'certificates/ida-3.jpg']
+};
+
 const providers      = document.getElementById('providers');
 const providerDetail = document.getElementById('provider-detail');
 const providerHint   = document.getElementById('providers-hint');
@@ -424,6 +429,31 @@ function renderProvider() {
   providerDetail.querySelector('.info-title').textContent = PROVIDERS[selectedKey];
   providerDetail.querySelector('.info-blurb').textContent =
     t['blurb_' + selectedKey] || translations.en['blurb_' + selectedKey];
+  renderCertificates();
+}
+
+function renderCertificates() {
+  const section = providerDetail.querySelector('.info-certs');
+  const list = section.querySelector('.info-certs-list');
+  const alt = translations[currentLang].cert_alt;
+  section.hidden = true;
+  list.textContent = '';
+
+  (CERTIFICATES[selectedKey] || []).forEach((src, i) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    const img = document.createElement('img');
+    link.href = src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    img.alt = alt.replace('{n}', i + 1).replace('{name}', PROVIDERS[selectedKey]);
+    img.addEventListener('load', () => { section.hidden = false; });
+    img.addEventListener('error', () => item.remove());
+    img.src = src;
+    link.append(img);
+    item.append(link);
+    list.append(item);
+  });
 }
 
 function openProvider(btn) {
