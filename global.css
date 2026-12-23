@@ -325,7 +325,6 @@ iframe:focus-visible {
   transition: transform .5s ease;
 }
 .provider-btn:hover .provider-photo { transform: scale(1.03); }
-/* Focus ring drawn inside the photo, since the strip has no gaps to draw it in */
 .provider-btn:focus-visible { outline: 4px solid var(--sun); outline-offset: -8px; }
 
 .provider-name {
@@ -357,7 +356,6 @@ iframe:focus-visible {
   pointer-events: none;
 }
 
-/* Description: covers the other doctor's half, out to the screen edge */
 .provider-detail {
   position: absolute;
   top: 0;
@@ -386,7 +384,7 @@ iframe:focus-visible {
   transition: transform .45s cubic-bezier(.2, .75, .25, 1), visibility 0s;
 }
 
-.provider-thumb { display: none; }   /* only used on phones */
+.provider-thumb { display: none; }
 
 .info-title {
   font-size: clamp(1.75rem, 3.2vw, 2.6rem);
@@ -417,7 +415,6 @@ iframe:focus-visible {
 }
 .info-back:hover { background: var(--pine-deep); }
 
-/* Phones: portraits keep a portrait shape; the description takes the full width */
 @media (max-width: 640px) {
   .provider-btn { height: auto; aspect-ratio: 4 / 5; }
   .provider-name { padding: 2.5rem 1.9rem .85rem .85rem; font-size: 1.05rem; }
@@ -452,8 +449,9 @@ iframe:focus-visible {
     linear-gradient(180deg, rgba(242,246,243,.92) 0%, rgba(242,246,243,.80) 100%),
     url('WFM_back.jpg') center / cover no-repeat,
     var(--mist);
-  padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) clamp(3.5rem, 8vw, 5.5rem);
+  padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) clamp(6rem, 12vw, 9rem);
 }
+
 #about .section-inner { max-width: var(--wrap); margin: 0 auto; }
 #about .about-top {
   display: grid;
