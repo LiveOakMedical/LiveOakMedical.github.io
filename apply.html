@@ -30,93 +30,45 @@
 
 <body>
     <a class="skip-link" href="#apply" data-i18n="skip_link">Skip to main content</a>
-    <div class="site-header">
-    <nav class="navbar">
-        <div class="nav-logo unhighlightable">
-            <a href="index.html" class="brand">
-                <img src="WFM_logo_green.png" alt="" width="44" height="44">
-                <span class="brand-name">Wang<br>Family Medicine</span>
-            </a>
-        </div>
-        <select id="lang-select" class="lang-select unhighlightable" aria-label="Language">
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="zh">中文</option>
-        </select>
-        <button class="nav-toggle unhighlightable" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links unhighlightable" id="primary-nav">
-            <li><a href="index.html#home" data-i18n="nav_home">Home</a></li>
-            <li><a href="index.html#about" data-i18n="nav_about">About</a></li>
-            <li><a href="index.html#services" data-i18n="nav_services">Services</a></li>
-            <li><a href="index.html#visit" data-i18n="nav_visit">Visit Us</a></li>
-            <li class="active"><a href="apply.html" aria-current="page" data-i18n="nav_apply">Apply Now</a></li>
-        </ul>
-        <div class="hours-status unhighlightable">
-            <div class="hours-label" data-i18n="current_hours">Current Hours:</div>
-            <div class="status-badge" id="status-badge" aria-live="polite" title="Current clinic status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span class="status-text" data-i18n="status_checking">Checking hours…</span>
+    <header class="site-header">
+        <nav class="navbar unhighlightable">
+            <div class="nav-logo">
+                <a href="index.html" class="brand">
+                    <img src="WFM_logo_green.png" alt="" width="44" height="44">
+                    <span class="brand-name">Wang<br>Family Medicine</span>
+                </a>
             </div>
-        </div>
-        <div class="phone-group">
-            <ul class="phone-links">
-                <li class="phone-label unhighlightable" data-i18n="call_now">Call Now</li>
-                <li>
-                    <a class="unhighlightable phone-btn phone-btn-call" href="tel:+16264478000"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>(626) 447-8000</span></a>
-                </li>
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="primary-nav">
+                <li><a href="index.html#home" data-i18n="nav_home">Home</a></li>
+                <li><a href="index.html#provider" data-i18n="nav_providers">Providers</a></li>
+                <li><a href="index.html#services" data-i18n="nav_services">Services</a></li>
+                <li><a href="index.html#visit" data-i18n="nav_visit">Visit Us</a></li>
+                <li class="active"><a href="apply.html" aria-current="page" data-i18n="nav_apply">Careers</a></li>
             </ul>
-            <ul class="phone-links">
-                <li class="phone-label unhighlightable" data-i18n="text_label">Text</li>
-                <li>
-                    <a class="unhighlightable phone-btn phone-btn-text" href="sms:+16267757054"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 4V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>(626) 775-7054</span></a>
-                </li>
-            </ul>
+            <div class="hours-status">
+                <div class="hours-label" data-i18n="current_hours">Current Hours:</div>
+                <div class="status-badge" id="status-badge" aria-live="polite" title="Current clinic status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="status-text" data-i18n="status_checking">Checking hours…</span>
+                </div>
+            </div>
+            <div class="phone-group">
+                <a class="phone-btn phone-btn-call" href="tel:+16264478000"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span class="visually-hidden" data-i18n="call_now">Call Now</span><span>(626) 447-8000</span></a>
+                <a class="phone-btn phone-btn-text" href="sms:+16267757054"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 4V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="visually-hidden" data-i18n="text_label">Text</span><span>(626) 775-7054</span></a>
+            </div>
+            <select id="lang-select" class="lang-select" aria-label="Language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="zh">中文</option>
+            </select>
+        </nav>
+        <div class="announcement-bar unhighlightable" role="status" aria-label="Announcements">
+            <div class="announcement-track" id="announcement-track"></div>
         </div>
-    </nav>
-    <div class="announcement-bar unhighlightable" role="status" aria-label="Announcements">
-        <div class="announcement-track" id="announcement-track"></div>
-    </div>
-    </div>
-    <script>
-      /* Header fit: if the top bar's contents don't fit on one line (longer
-         translations, browser zoom), step down to a tighter layout, then to
-         the menu-button layout. Re-checks on resize, language change and
-         once web fonts finish loading. */
-      (function () {
-        var header = document.querySelector('.site-header');
-        var nav = header && header.querySelector('.navbar');
-        if (!nav) return;
-        var pending = false;
-        function overflowing() { return nav.scrollWidth > nav.clientWidth + 1; }
-        // Each step saves a little more room; the menu button is the last resort.
-        var steps = [[], ['nav-tight'], ['nav-tight', 'nav-tighter'],
-                     ['nav-tight', 'nav-tighter', 'nav-wrap'], ['nav-compact']];
-        var all = ['nav-tight', 'nav-tighter', 'nav-wrap', 'nav-compact'];
-        function fit() {
-          pending = false;
-          for (var i = 0; i < steps.length; i++) {
-            all.forEach(function (c) { header.classList.remove(c); });
-            steps[i].forEach(function (c) { header.classList.add(c); });
-            if (!overflowing()) return;
-          }
-        }
-        function schedule() {
-          if (pending) return;
-          pending = true;
-          requestAnimationFrame(fit);
-        }
-        fit();
-        window.addEventListener('resize', schedule);
-        var lang = document.getElementById('lang-select');
-        if (lang) lang.addEventListener('change', function () { setTimeout(schedule, 0); });
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-        if ('MutationObserver' in window) {
-          new MutationObserver(schedule).observe(nav, { childList: true, characterData: true, subtree: true });
-        }
-      })();
-    </script>
+    </header>
 
     <main id="apply" tabindex="-1">
         <div class="apply-inner">
@@ -175,7 +127,6 @@
         <p class="footer-links"><a href="privacy.html" data-i18n="privacy_link">Notice of Privacy Practices</a></p>
     </footer>
 
-    <!-- main.js script  -->
     <script src="main.js"></script>
 </body>
 </html>
