@@ -414,8 +414,8 @@ const PROVIDERS = {
 };
 
 const CERTIFICATES = {
-  ryan: ['certificates/ryan-1.jpg', 'certificates/ryan-2.jpg', 'certificates/ryan-3.jpg'],
-  ida: ['certificates/ida-1.jpg', 'certificates/ida-2.jpg', 'certificates/ida-3.jpg']
+  ryan: ['certificates/ryan-1.png', 'certificates/ryan-2.png', 'certificates/ryan-3.png'],
+  ida: ['certificates/ida-1.png', 'certificates/ida-2.png', 'certificates/ida-3.png']
 };
 
 const providers      = document.getElementById('providers');
