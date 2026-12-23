@@ -91,7 +91,7 @@ const translations = {
     office_hours: 'Office Hours',
     day_mon: 'Monday', day_tue: 'Tuesday', day_wed: 'Wednesday', day_thu: 'Thursday', day_fri: 'Friday', day_sat: 'Saturday', day_sun: 'Sunday',
     hours_full: '9 AM–1 PM, 2–6 PM', hours_half: '9 AM–1 PM', closed: 'Closed',
-    visit_title: 'Visit Us', get_directions: '➤ Get Directions',
+    visit_title: 'Visit Us', visit_parking: 'Parking is in the back of the building', get_directions: '➤ Get Directions',
      
     apply_eyebrow: 'Careers',
     apply_title: 'Join the team',
@@ -140,7 +140,7 @@ const translations = {
     office_hours: 'Horario de atención',
     day_mon: 'Lunes', day_tue: 'Martes', day_wed: 'Miércoles', day_thu: 'Jueves', day_fri: 'Viernes', day_sat: 'Sábado', day_sun: 'Domingo',
     hours_full: '9:00–13:00, 14:00–18:00', hours_half: '9:00–13:00', closed: 'Cerrado',
-    visit_title: 'Visítenos', get_directions: '➤ Cómo llegar',
+    visit_title: 'Visítenos', visit_parking: 'El estacionamiento está detrás del edificio', get_directions: '➤ Cómo llegar',
      
     apply_eyebrow: 'Empleo',
     apply_title: 'Únase al equipo',
@@ -189,7 +189,7 @@ const translations = {
     office_hours: '营业时间',
     day_mon: '星期一', day_tue: '星期二', day_wed: '星期三', day_thu: '星期四', day_fri: '星期五', day_sat: '星期六', day_sun: '星期日',
     hours_full: '上午9点–下午1点，下午2点–6点', hours_half: '上午9点–下午1点', closed: '休息',
-    visit_title: '就诊信息', get_directions: '➤ 获取路线',
+    visit_title: '就诊信息', visit_parking: '停车场位于大楼后方', get_directions: '➤ 获取路线',
      
     apply_eyebrow: '招聘',
     apply_title: '加入团队',
