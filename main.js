@@ -1,10 +1,3 @@
-/* =========================================================================
-   main.js
-   ========================================================================= */
-
-/* -------------------------------------------------------------------------
-   1. Mobile navigation dropdown
-   ------------------------------------------------------------------------- */
 (function initNav() {
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks  = document.getElementById('primary-nav');
@@ -26,16 +19,47 @@
   });
 })();
 
-/* -------------------------------------------------------------------------
-   2. Translations
-   ------------------------------------------------------------------------- */
+(function initTopbarFit() {
+  const header = document.querySelector('.site-header');
+  const nav = header && header.querySelector('.navbar');
+  if (!nav) return;
+
+  const levels = [
+    [],
+    ['nav-tight'],
+    ['nav-tight', 'nav-tighter'],
+    ['nav-tight', 'nav-tighter', 'nav-wrap'],
+    ['nav-compact']
+  ];
+  let pending = false;
+
+  function fit() {
+    pending = false;
+    for (const level of levels) {
+      header.classList.remove('nav-tight', 'nav-tighter', 'nav-wrap', 'nav-compact');
+      header.classList.add(...level);
+      if (nav.scrollWidth <= nav.clientWidth + 1) return;
+    }
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(fit);
+  }
+
+  fit();
+  window.addEventListener('resize', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  new MutationObserver(schedule).observe(nav, { childList: true, characterData: true, subtree: true });
+})();
+
 let currentLang = 'en';
 let selected = false;
 let selectedKey = null;
 
 const translations = {
   en: {
-    nav_home: 'Home', nav_about: 'About', nav_services: 'Services', nav_visit: 'Visit Us', nav_apply: 'Careers',
+    nav_home: 'Home', nav_providers: 'Providers', nav_services: 'Services', nav_visit: 'Visit Us', nav_apply: 'Careers',
     current_hours: 'Current Hours:', status_checking: 'Checking hours…',
     status_open: 'Open', status_closed: 'Closed', status_holiday: 'On Holiday',
     status_open_until: 'Open until {time}', status_closed_until: 'Closed until {time}',
@@ -69,7 +93,6 @@ const translations = {
     hours_full: '9 AM–1 PM, 2–6 PM', hours_half: '9 AM–1 PM', closed: 'Closed',
     visit_title: 'Visit Us', get_directions: '➤ Get Directions',
      
-    // Apply page
     apply_eyebrow: 'Careers',
     apply_title: 'Join the team',
     apply_lead: "We're a growing, community-focused practice in Arcadia. If you'd like to be part of the team, reach out to our practice manager directly.",
@@ -80,12 +103,12 @@ const translations = {
     contact_email: 'Email', contact_call: 'Call', contact_text: 'Text', contact_office: 'Office',
     manager_cta: '✉ Email Ron',
     footer: '© {year} Wang Family Medicine. All rights reserved.',
-    announcement: '📢 Now accepting <a href="#about">new patients</a>! &nbsp;•&nbsp; Flu shots available &nbsp;•&nbsp; walk-ins welcome. &nbsp;•&nbsp; Call <a href="tel:+16264478000">(626) 447-8000</a> or text <a href="sms:+16267757054">(626) 775-7054</a> to schedule.',
+    announcement: '📢 Now accepting <a href="{home}">new patients</a>! &nbsp;•&nbsp; Flu shots available &nbsp;•&nbsp; walk-ins welcome. &nbsp;•&nbsp; Call <a href="tel:+16264478000">(626) 447-8000</a> or text <a href="sms:+16267757054">(626) 775-7054</a> to schedule.',
     holiday_prefix: ' &nbsp;•&nbsp; <span style="color: #D4A857;">🎄 Holiday closures: ',
     months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
   },
   es: {
-    nav_home: 'Inicio', nav_about: 'Nosotros', nav_services: 'Servicios', nav_visit: 'Visítenos', nav_apply: 'Oportunidades profesionales',
+    nav_home: 'Inicio', nav_providers: 'Médicos', nav_services: 'Servicios', nav_visit: 'Visítenos', nav_apply: 'Oportunidades profesionales',
     current_hours: 'Horario actual:', status_checking: 'Verificando horario…',
     status_open: 'Abierto', status_closed: 'Cerrado', status_holiday: 'Cerrado por festivo',
     status_open_until: 'Abierto hasta las {time}', status_closed_until: 'Cerrado hasta las {time}',
@@ -119,7 +142,6 @@ const translations = {
     hours_full: '9:00–13:00, 14:00–18:00', hours_half: '9:00–13:00', closed: 'Cerrado',
     visit_title: 'Visítenos', get_directions: '➤ Cómo llegar',
      
-    // Apply page
     apply_eyebrow: 'Empleo',
     apply_title: 'Únase al equipo',
     apply_lead: 'Somos una consulta en crecimiento y centrada en la comunidad en Arcadia. Si desea formar parte del equipo, comuníquese directamente con nuestra gerente de la consulta.',
@@ -130,12 +152,12 @@ const translations = {
     contact_email: 'Correo', contact_call: 'Llamar', contact_text: 'Mensaje', contact_office: 'Oficina',
     manager_cta: '✉ Escribir a Ron',
     footer: '© {year} Wang Family Medicine. Todos los derechos reservados.',
-    announcement: '📢 ¡Aceptamos <a href="#about">nuevos pacientes</a>! &nbsp;•&nbsp; Vacunas contra la gripe disponibles &nbsp;•&nbsp; sin cita previa. &nbsp;•&nbsp; Llame al <a href="tel:+16264478000">(626) 447-8000</a> o envíe un mensaje de texto al <a href="sms:+16267757054">(626) 775-7054</a> para agendar.',
+    announcement: '📢 ¡Aceptamos <a href="{home}">nuevos pacientes</a>! &nbsp;•&nbsp; Vacunas contra la gripe disponibles &nbsp;•&nbsp; sin cita previa. &nbsp;•&nbsp; Llame al <a href="tel:+16264478000">(626) 447-8000</a> o envíe un mensaje de texto al <a href="sms:+16267757054">(626) 775-7054</a> para agendar.',
     holiday_prefix: ' &nbsp;•&nbsp; <span style="color: #D4A857;">🎄 Cierres por festivos: ',
     months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']
   },
   zh: {
-    nav_home: '首页', nav_about: '关于我们', nav_services: '服务', nav_visit: '就诊信息', nav_apply: '职业发展',
+    nav_home: '首页', nav_providers: '医生团队', nav_services: '服务', nav_visit: '就诊信息', nav_apply: '职业发展',
     current_hours: '当前营业时间：', status_checking: '正在查询…',
     status_open: '营业中', status_closed: '已关闭', status_holiday: '假期休息',
     status_open_until: '营业至{time}', status_closed_until: '休息至{time}',
@@ -169,7 +191,6 @@ const translations = {
     hours_full: '上午9点–下午1点，下午2点–6点', hours_half: '上午9点–下午1点', closed: '休息',
     visit_title: '就诊信息', get_directions: '➤ 获取路线',
      
-    // Apply page
     apply_eyebrow: '招聘',
     apply_title: '加入团队',
     apply_lead: '我们是一家位于阿卡迪亚、以社区为导向且正在不断发展的诊所。如果您希望加入我们的团队，请直接联系我们的诊所经理。',
@@ -180,7 +201,7 @@ const translations = {
     contact_email: '电子邮件', contact_call: '致电', contact_text: '短信', contact_office: '地址',
     manager_cta: '✉ 给 Ron 发邮件',
     footer: '© {year} Wang Family Medicine. 版权所有。',
-    announcement: '📢 正在接收 <a href="#about">新患者</a>！&nbsp;•&nbsp; 提供流感疫苗 &nbsp;•&nbsp; 无需预约。&nbsp;•&nbsp; 请致电 <a href="tel:+16264478000">(626) 447-8000</a> 或发送短信至 <a href="sms:+16267757054">(626) 775-7054</a> 进行预约。',
+    announcement: '📢 正在接收 <a href="{home}">新患者</a>！&nbsp;•&nbsp; 提供流感疫苗 &nbsp;•&nbsp; 无需预约。&nbsp;•&nbsp; 请致电 <a href="tel:+16264478000">(626) 447-8000</a> 或发送短信至 <a href="sms:+16267757054">(626) 775-7054</a> 进行预约。',
     holiday_prefix: ' &nbsp;•&nbsp;  <span style="color: #D4A857;">🎄 假期休息：',
     months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']
   }
@@ -219,30 +240,25 @@ function applyLanguage(lang) {
   if (langSelect) langSelect.addEventListener('change', () => applyLanguage(langSelect.value));
 })();
 
-/* -------------------------------------------------------------------------
-   3. Office hours: live status badge and scrolling announcement bar
-   ------------------------------------------------------------------------- */
-// Ranges are minutes from midnight; keys match JS getDay() (0 = Sun … 6 = Sat).
 const OFFICE_HOURS = {
-  0: [],                          // Sunday    — Closed
-  1: [[540, 780], [840, 1080]],   // Monday    — 9–1, 2–6
-  2: [[540, 780], [840, 1080]],   // Tuesday   — 9–1, 2–6
-  3: [[540, 780]],                // Wednesday — 9–1
-  4: [[540, 780], [840, 1080]],   // Thursday  — 9–1, 2–6
-  5: [[540, 780], [840, 1080]],   // Friday    — 9–1, 2–6
-  6: []                           // Saturday  — Closed
+  0: [],
+  1: [[540, 780], [840, 1080]],
+  2: [[540, 780], [840, 1080]],
+  3: [[540, 780]],
+  4: [[540, 780], [840, 1080]],
+  5: [[540, 780], [840, 1080]],
+  6: []
 };
 
-// Holiday closures as 'YYYY-MM-DD'.
 const HOLIDAYS = [
-   '2026-09-07',   // Labor Day
-   '2026-11-26',   // Thanksgiving
-   '2026-12-25',   // Christmas
-   '2026-12-28',   // Christmas
-   '2026-12-29',   // Christmas
-   '2026-12-30',   // Christmas
-   '2026-12-31',   // Christmas
-   '2027-01-01',   // New Year's Day
+   '2026-09-07',
+   '2026-11-26',
+   '2026-12-25',
+   '2026-12-28',
+   '2026-12-29',
+   '2026-12-30',
+   '2026-12-31',
+   '2027-01-01',
 ];
 
 function clinicNow() {
@@ -373,7 +389,8 @@ function buildAnnouncement() {
   const bar = track.parentElement;
   const todayKey = dateKey(clinicNow());
   const upcoming = HOLIDAYS.filter((h) => h >= todayKey).sort();
-  let msg = t.announcement;
+  const homeLink = document.getElementById('home') ? '#home' : 'index.html#home';
+  let msg = t.announcement.replace('{home}', homeLink);
   if (upcoming.length) {
     msg += t.holiday_prefix + groupHolidays(upcoming).map(formatHolidayEntry).join(', ') + '</span>';
   }
@@ -391,12 +408,6 @@ function buildAnnouncement() {
   track.style.animationDuration = Math.max(chunkWidth / 30, 12) + 's';
 }
 
-/* -------------------------------------------------------------------------
-   4. Provider menu
-   Two photo buttons side by side. Choosing one slides its description in
-   over the other doctor's half; "Back to menu" slides it out again.
-   ------------------------------------------------------------------------- */
-
 const PROVIDERS = {
   ryan: 'Dr. Ryan Wang, DO',
   ida: 'Dr. Ida Wang, MD'
@@ -407,7 +418,6 @@ const providerDetail = document.getElementById('provider-detail');
 const providerHint   = document.getElementById('providers-hint');
 const providerBtns   = providers ? Array.from(providers.querySelectorAll('.provider-btn')) : [];
 
-// Fill the description in the current language (also called on language change).
 function renderProvider() {
   if (!providerDetail || !selectedKey) return;
   const t = translations[currentLang];
@@ -427,7 +437,6 @@ function openProvider(btn) {
   if (photo && thumb) thumb.src = photo.currentSrc || photo.src;
   renderProvider();
 
-  // The description covers the other doctor's half, so it slides in from that side.
   providers.dataset.side = providerBtns.indexOf(btn) === 0 ? 'right' : 'left';
 
   providerBtns.forEach((b) => {
@@ -466,7 +475,6 @@ function closeProvider() {
 
   providerBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      // Tapping the open doctor's photo again also returns to the menu.
       if (selected && selectedKey === btn.dataset.key) closeProvider();
       else openProvider(btn);
     });
@@ -476,10 +484,6 @@ function closeProvider() {
     if (e.key === 'Escape') closeProvider();
   });
 })();
-
-/* -------------------------------------------------------------------------
-   5. Boot
-   ------------------------------------------------------------------------- */
 
 setInterval(refreshStatus, 60 * 1000);
 
